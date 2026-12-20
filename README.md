@@ -172,6 +172,7 @@ GyroidVault supports direct 1-click file launching into major slicers via deskto
 - **Elegoo Slicer:** `orcaslicer://`
 - **Ultimaker Cura:** `cura://`
 - **PrusaSlicer:** `prusaslicer://`
+- **Anycubic Slicer Next:** no URL scheme. Its installers register only `acnext://`, which opens Makeronline files, not other servers'. The menu entry downloads the file from `/api/files/<id>/download/model.<type>?open=slicer-next`; a browser extension can watch for that marker and open the finished download. Without one, open the downloaded file yourself.
 
 ## Community & Support
 

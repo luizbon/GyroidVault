@@ -1834,6 +1834,7 @@ const App = {
             <option value="crealityprint" ${user.preferred_slicer === 'crealityprint' ? 'selected' : ''}>Creality Print</option>
                     <option value="cura" ${user.preferred_slicer === 'cura' ? 'selected' : ''}>Ultimaker Cura</option>
                     <option value="bambustudio" ${user.preferred_slicer === 'bambustudio' ? 'selected' : ''}>Bambu Studio</option>
+                    <option value="anycubicslicernext" ${user.preferred_slicer === 'anycubicslicernext' ? 'selected' : ''}>Anycubic Slicer Next</option>
                   </select>
                 </div>
                 <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
