@@ -318,6 +318,17 @@ async function runStaticAndUiChecks() {
     assert(appContent.includes("slicer === 'crealityprint'"), 'Expected crealityprint protocol handling in App.openInSlicer in app.js');
   });
 
+  await check('Anycubic Slicer Next: menu entry is a marked download link', () => {
+    const vm = require('vm');
+    const window = { location: { origin: 'http://vault.lan:3000' } };
+    const App = { currentUser: { preferred_slicer: 'anycubicslicernext' } };
+    const ctx = vm.createContext({ window, App, document: {}, console });
+    vm.runInContext(fs.readFileSync(path.join(ROOT_DIR, 'public/js/components.js'), 'utf8') + '\nthis.UI = UI;', ctx);
+    const html = ctx.UI.modelDetail({ id: 1, name: 'm', tags: [], projects: [], files: [{ id: 7, file_type: 'stl', original_name: 'a.stl', filename: 'a.stl', file_size: 1 }] });
+    assert(html.includes('href="http://vault.lan:3000/api/files/7/download/model.stl?open=slicer-next"'), 'Expected the marked Slicer Next download link');
+    assert(html.includes('OPEN IN ANYCUBIC SLICER NEXT'), 'Expected Slicer Next to work as the preferred slicer');
+  });
+
   await check('.3MF Surface Shading vertex normal calculation guard', () => {
     const viewerContent = fs.readFileSync(path.join(ROOT_DIR, 'public/js/viewer.js'), 'utf8');
     assert(viewerContent.includes('geometry.index'), 'Expected geometry.index check in smoothGeometryNormals');

@@ -683,7 +683,9 @@ const UI = {
         'elegooslicer': { name: 'Elegoo Slicer', url: `elegooslicer://open?file=${encodeURI(window.location.origin + '/api/files/' + f.id + '/download/model.' + f.file_type)}` },
         'crealityprint': { name: 'Creality Print', url: `crealityprintlink://open?file=${encodeURI(window.location.origin + '/api/files/' + f.id + '/download/model.' + f.file_type)}` },
         'cura': { name: 'Ultimaker Cura', url: `cura://open?file=${encodeURI(window.location.origin + '/api/files/' + f.id + '/download/model.' + f.file_type)}` },
-        'bambustudio': { name: 'Bambu Studio', url: `bambustudio://open?file=${encodeURI(window.location.origin + '/api/files/' + f.id + '/3mf/model.3mf')}` }
+        'bambustudio': { name: 'Bambu Studio', url: `bambustudio://open?file=${encodeURI(window.location.origin + '/api/files/' + f.id + '/3mf/model.3mf')}` },
+        // A plain download, not a deep link: a browser extension spots the marker and opens the file.
+        'anycubicslicernext': { name: 'Anycubic Slicer Next', url: `${window.location.origin}/api/files/${f.id}/download/model.${f.file_type}?open=slicer-next` }
       };
       const pref = App.currentUser?.preferred_slicer;
 
@@ -2385,6 +2387,7 @@ const UI = {
                   <option value="crealityprint" ${user.preferred_slicer === 'crealityprint' ? 'selected' : ''}>Creality Print</option>
               <option value="cura" ${user.preferred_slicer === 'cura' ? 'selected' : ''}>Ultimaker Cura</option>
               <option value="bambustudio" ${user.preferred_slicer === 'bambustudio' ? 'selected' : ''}>Bambu Studio</option>
+              <option value="anycubicslicernext" ${user.preferred_slicer === 'anycubicslicernext' ? 'selected' : ''}>Anycubic Slicer Next</option>
             </select>
           </div>
           <div style="margin-top:20px">
